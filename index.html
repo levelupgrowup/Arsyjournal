@@ -90,7 +90,7 @@
   input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--acc); cursor: pointer; flex-shrink: 0; }
   .hidden { display: none !important; }
 
-  /* ==================== APP SHELL & STICKY HEADER ==================== */
+  /* ==================== APP SHELL & STICKY HEADER (CLEAN MOBILE & DESKTOP) ==================== */
   #app {
     width: 100%; max-width: 1040px; margin: 0 auto; min-height: 100vh;
     display: flex; flex-direction: column; padding-bottom: 124px; overflow-x: hidden;
@@ -98,24 +98,26 @@
   .app-header {
     position: sticky; top: 0; z-index: 30; width: 100%; max-width: 100%;
     background: var(--bg); border-bottom: 1.5px solid var(--border);
-    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   @media (min-width: 768px) { .app-header { padding: 14px 32px; } }
   .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
   .avatar-btn {
-    width: 40px; height: 40px; border-radius: 9999px; border: 2px solid var(--acc); background: var(--soft);
+    width: 42px; height: 42px; border-radius: 9999px; border: 2px solid var(--acc); background: var(--soft);
     display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    font-weight: 800; font-size: 13px; color: var(--acc-dark);
+    font-weight: 800; font-size: 14px; color: var(--acc-dark);
   }
   [data-theme="midnight"] .avatar-btn { color: var(--acc); }
   .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
+  .brand-stack { display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1; }
   .brand-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-  .brand-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .theme-dots { display: flex; align-items: center; gap: 6px; margin-top: 5px; min-width: 0; }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; line-height: 1.2; }
+  .brand-sub-desk { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; border-left: 1.5px solid var(--border); padding-left: 8px; }
+  .brand-sub-mob { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.25; margin-top: 1px; white-space: nowrap; }
+  .theme-dots { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
   .t-dot {
-    width: 14px; height: 14px; border-radius: 9999px;
+    width: 13px; height: 13px; border-radius: 9999px;
     border: 2px solid var(--card);
     box-shadow: 0 1px 3px rgba(0,0,0,0.22);
     flex-shrink: 0;
@@ -235,7 +237,7 @@
   }
   [data-theme="midnight"] .pill-badge { color: var(--acc); }
 
-  /* ==================== SUBTABS, WRAPPING MOOD CHIPS & PROMPTS ==================== */
+  /* ==================== SUBTABS (STRICT SINGLE BAR PER BREAKPOINT), CHIPS & PROMPTS ==================== */
   .subtab-bar {
     width: 100%; max-width: 100%; display: flex; background: var(--card);
     border: 1.5px solid var(--border); border-radius: 16px; padding: 4px; gap: 4px;
@@ -245,6 +247,13 @@
     color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .subtab-btn.active { background: var(--acc); color: var(--acc-txt); font-weight: 800; }
+
+  .hz-subtab-mob { display: flex; width: 100%; }
+  .hz-subtab-desk { display: none; width: 320px; flex-shrink: 0; }
+  @media (min-width: 768px) {
+    .hz-subtab-mob { display: none !important; }
+    .hz-subtab-desk { display: flex !important; }
+  }
 
   .mood-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
   .mood-btn {
@@ -356,6 +365,36 @@
     font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
   }
 
+  /* ==================== MINIMALIST FOOTER ==================== */
+  .app-footer {
+    width: 100%;
+    text-align: center;
+    padding: 8px 16px 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .footer-copy {
+    color: var(--muted);
+    opacity: 0.78;
+    font-weight: 400;
+  }
+  .footer-dot {
+    color: var(--muted);
+    opacity: 0.45;
+    font-size: 10px;
+    user-select: none;
+  }
+  .footer-brand {
+    color: var(--text);
+    opacity: 0.86;
+    font-weight: 600;
+  }
+
   /* ==================== FLOATING CAPSULE DOCK & MODALS ==================== */
   .floating-dock {
     position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 470px;
@@ -407,17 +446,17 @@
   <header class="app-header">
     <div class="hdr-left">
       <button type="button" data-act="open-profile" id="hdr-avatar" class="avatar-btn" title="Profil & Avatar">A</button>
-      <div style="min-width:0">
+      <div class="brand-stack">
         <div class="brand-row">
           <h1 class="brand-title">Arsy Journal</h1>
-          <span id="hdr-sub" class="brand-sub show-on-desktop" style="border-left:1.5px solid var(--border);padding-left:8px;">Journal Jalur Langit</span>
+          <span id="hdr-sub" class="brand-sub-desk show-on-desktop">Journal Jalur Langit</span>
         </div>
+        <span id="hdr-sub-mob" class="brand-sub-mob hide-on-desktop">Journal Jalur Langit</span>
         <div class="theme-dots">
           <button type="button" data-act="theme" data-val="sky" class="t-dot active" style="background:#29ABE2" title="Sky Blue"></button>
           <button type="button" data-act="theme" data-val="rose" class="t-dot" style="background:#E11D74" title="Dusty Pink"></button>
           <button type="button" data-act="theme" data-val="emerald" class="t-dot" style="background:#059669" title="Emerald"></button>
           <button type="button" data-act="theme" data-val="midnight" class="t-dot" style="background:#0F172A" title="Midnight Dark"></button>
-          <span id="hdr-sub-mob" class="brand-sub hide-on-desktop" style="margin-left:3px;">Journal Jalur Langit</span>
         </div>
       </div>
     </div>
@@ -650,21 +689,20 @@
     <!-- ==================== TAB 3: GOALS, VISION BOARD & KEAJAIBAN ==================== -->
     <section id="panel-hajat" class="tab-sec hidden" style="display:flex;flex-direction:column;gap:18px;">
       <div class="hero-banner">
-        <div>
+        <div style="min-width:0;">
           <span id="lbl-hz-kicker" style="font-size:10px;font-weight:800;text-transform:uppercase;opacity:0.9;">Visualisasi R3, Impian &amp; Bukti</span>
           <h2 id="lbl-hz-hero-title" style="font-size:19px;font-weight:800;">Goals, Vision Board &amp; Keajaiban</h2>
         </div>
 
-        <div>
-          <div class="subtab-bar hide-on-desktop">
-            <button type="button" data-act="hz-sub" data-val="hajat" id="tab-hz-goals" class="subtab-btn active">🏆 Goals</button>
-            <button type="button" data-act="hz-sub" data-val="vision" id="tab-hz-vb" class="subtab-btn">🖼️ Vision</button>
-            <button type="button" data-act="hz-sub" data-val="keajaiban" id="tab-hz-miracle" class="subtab-btn">✨ Keajaiban</button>
-          </div>
-          <div class="subtab-bar show-on-desktop-flex" style="width:310px;">
-            <button type="button" data-act="hz-sub" data-val="hajat" id="tab-hz-combo-md" class="subtab-btn active">🏆 Goals &amp; Vision Board</button>
-            <button type="button" data-act="hz-sub" data-val="keajaiban" id="tab-hz-miracle-md" class="subtab-btn">✨ Keajaiban</button>
-          </div>
+        <!-- Hanya 1 Subtab Bar Aktif Sesuai Ukuran Layar (Mobile 3 Tab vs Desktop 2 Tab) -->
+        <div class="subtab-bar hz-subtab-mob">
+          <button type="button" data-act="hz-sub" data-val="hajat" id="tab-hz-goals" class="subtab-btn active">🏆 Goals</button>
+          <button type="button" data-act="hz-sub" data-val="vision" id="tab-hz-vb" class="subtab-btn">🖼️ Vision</button>
+          <button type="button" data-act="hz-sub" data-val="keajaiban" id="tab-hz-miracle" class="subtab-btn">✨ Keajaiban</button>
+        </div>
+        <div class="subtab-bar hz-subtab-desk">
+          <button type="button" data-act="hz-sub" data-val="hajat" id="tab-hz-combo-md" class="subtab-btn active">🏆 Goals &amp; Vision Board</button>
+          <button type="button" data-act="hz-sub" data-val="keajaiban" id="tab-hz-miracle-md" class="subtab-btn">✨ Keajaiban</button>
         </div>
       </div>
 
@@ -994,7 +1032,7 @@
           </div>
         </div>
 
-        <!-- Cadangan & Reset Data (Tanpa Pulihkan Daftar Bawaan) -->
+        <!-- Cadangan & Reset Data -->
         <div class="card span-full" style="display:flex;flex-direction:column;gap:12px;">
           <h3 id="lbl-set-backup" style="font-size:14px;font-weight:800;">💾 Cadangan &amp; Reset Data</h3>
           <button type="button" data-act="load-demo" id="btn-set-demo" class="btn-soft" style="width:100%;padding:11px;">✨ Isi Data Contoh (Demo)</button>
@@ -1007,6 +1045,13 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== MINIMALIST FOOTER ==================== -->
+    <footer class="app-footer" aria-label="Copyright">
+      <span class="footer-copy">© 2026 Arsy Journal</span>
+      <span class="footer-dot" aria-hidden="true">•</span>
+      <span class="footer-brand">by Imanera Journey</span>
+    </footer>
   </main>
 
   <!-- ==================== FLOATING CAPSULE BOTTOM DOCK ==================== -->
@@ -1220,7 +1265,6 @@
         <div style="background:rgba(0,0,0,0.22);border:1.5px solid rgba(255,255,255,0.28);border-radius:26px;padding:26px 20px;min-height:160px;display:flex;align-items:center;justify-content:center;width:100%;">
           <p id="faf-txt" style="font-size:17px;font-weight:700;font-style:italic;line-height:1.6;"></p>
         </div>
-        <!-- Tombol kontrol Mode Fokus Afirmasi tersusun berbaris ke bawah (1 kolom vertikal) -->
         <div style="display:flex;flex-direction:column;gap:9px;width:100%;">
           <button type="button" data-act="faf-step" data-dir="1" id="btn-faf-next" style="width:100%;background:#fff;color:#0F172A;padding:13px 16px;border-radius:16px;font-size:13px;font-weight:800;">Berikutnya →</button>
           <button type="button" data-act="faf-step" data-dir="-1" id="btn-faf-prev" style="width:100%;background:rgba(255,255,255,0.22);color:#fff;padding:12px 16px;border-radius:16px;font-size:12.5px;font-weight:800;">← Sebelumnya</button>
@@ -1402,8 +1446,8 @@ function startArsyJournalApp() {
   if (window.__arsyAppBooted) return;
   window.__arsyAppBooted = true;
 
-  const KEY = 'arsy_journal_v42_data';
-  const LEGACY_KEYS = ['arsy_journal_v41_data', 'arsy_journal_v40_data', 'arsy_journal_v39_data', 'arsy_journal_v38_data', 'arsy_journal_v37_data', 'arsy_journal_v36_data', 'arsy_journal_v35_data', 'arsy_journal_v34_data', 'arsy_journal_v33_data', 'arsy_journal_v32_data'];
+  const KEY = 'arsy_journal_v44_data';
+  const LEGACY_KEYS = ['arsy_journal_v43_data', 'arsy_journal_v42_data', 'arsy_journal_v41_data', 'arsy_journal_v40_data', 'arsy_journal_v39_data', 'arsy_journal_v38_data', 'arsy_journal_v37_data', 'arsy_journal_v36_data', 'arsy_journal_v35_data', 'arsy_journal_v34_data'];
 
   const I18N = {
     id: {

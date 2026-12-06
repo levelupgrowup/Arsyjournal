@@ -22,7 +22,7 @@
     --shadow-sm: 0 4px 14px -2px rgba(27, 117, 188, 0.08);
     --shadow-md: 0 12px 28px -6px rgba(27, 117, 188, 0.22);
     --tasbih-glow: rgba(27, 117, 188, 0.42);
-    --dock-bg: rgba(255, 255, 255, 0.94);
+    --dock-bg: rgba(255, 255, 255, 0.95);
     --danger-bg: #FEE2E2; --danger-txt: #DC2626; --danger-bdr: #FECACA;
     --ok-bg: #DCFCE7; --ok-txt: #15803D; --ok-bdr: #BBF7D0;
     --udzur-bg: #FCE7F3; --udzur-txt: #BE185D; --udzur-bdr: #FBCFE8;
@@ -34,7 +34,7 @@
     --shadow-sm: 0 4px 14px -2px rgba(157, 23, 77, 0.09);
     --shadow-md: 0 12px 28px -6px rgba(157, 23, 77, 0.24);
     --tasbih-glow: rgba(157, 23, 77, 0.42);
-    --dock-bg: rgba(255, 255, 255, 0.94);
+    --dock-bg: rgba(255, 255, 255, 0.95);
   }
   [data-theme="emerald"] {
     --bg: #F0FDF6; --card: #FFFFFF; --soft: #DCFCE9; --border: #B6F0CE;
@@ -43,7 +43,7 @@
     --shadow-sm: 0 4px 14px -2px rgba(4, 120, 87, 0.08);
     --shadow-md: 0 12px 28px -6px rgba(4, 120, 87, 0.24);
     --tasbih-glow: rgba(4, 120, 87, 0.42);
-    --dock-bg: rgba(255, 255, 255, 0.94);
+    --dock-bg: rgba(255, 255, 255, 0.95);
   }
   [data-theme="midnight"] {
     --bg: #0B1221; --card: #151F32; --soft: #1E2B44; --border: #2D3F61;
@@ -52,13 +52,13 @@
     --shadow-sm: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.55);
     --tasbih-glow: rgba(2, 132, 199, 0.5);
-    --dock-bg: rgba(21, 31, 50, 0.94);
+    --dock-bg: rgba(21, 31, 50, 0.95);
     --danger-bg: rgba(239, 68, 68, 0.16); --danger-txt: #FCA5A5; --danger-bdr: rgba(239, 68, 68, 0.35);
     --ok-bg: rgba(16, 185, 129, 0.16); --ok-txt: #6EE7B7; --ok-bdr: rgba(16, 185, 129, 0.35);
     --udzur-bg: rgba(244, 114, 182, 0.18); --udzur-txt: #F9A8D4; --udzur-bdr: rgba(244, 114, 182, 0.35);
   }
 
-  /* ==================== PROTEKSI HIDE POWERED BY NETLIFY ==================== */
+  /* ==================== HIDE POWERED BY NETLIFY BADGE ==================== */
   a[href*="netlify.com"], a[href*="app.netlify.com"], [id*="netlify" i], [class*="netlify" i],
   [data-netlify], [aria-label*="Netlify" i], [title*="Netlify" i], iframe[src*="netlify" i],
   body > a[style*="fixed"], body > div:not(#app):not(#modal-root):not(#toast)[style*="fixed"],
@@ -67,36 +67,41 @@
     width: 0 !important; height: 0 !important; pointer-events: none !important; z-index: -99999 !important;
   }
 
-  /* ==================== RESET & BASE ==================== */
+  /* ==================== STRICT VIEWPORT & ANTI-CLIPPING RESET ==================== */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  html {
+    width: 100%; max-width: 100%; overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent; scroll-behavior: smooth;
+  }
   body {
+    width: 100%; max-width: 100%; min-height: 100vh; overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+    background: var(--bg); color: var(--text); line-height: 1.5;
   }
   .font-arab { font-family: 'Traditional Arabic', 'Scheherazade New', Georgia, serif; line-height: 2.05; }
-  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button, input, select, textarea { font-family: inherit; color: inherit; max-width: 100%; }
   button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
   button:disabled { opacity: 0.38; cursor: not-allowed; }
   input:not([type="checkbox"]), select, textarea {
     background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 9px 12px; font-size: 13px; color: var(--text); width: 100%;
+    padding: 9px 12px; font-size: 13px; color: var(--text); width: 100%; max-width: 100%; min-width: 0;
   }
-  input:not([type="checkbox"]):focus, select:focus, textarea:focus {
-    outline: none; border-color: var(--acc);
-  }
+  input:not([type="checkbox"]):focus, select:focus, textarea:focus { outline: none; border-color: var(--acc); }
   input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--acc); cursor: pointer; flex-shrink: 0; }
   .hidden { display: none !important; }
 
-  /* ==================== SHELL & HEADER ==================== */
-  #app { max-width: 1040px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 124px; }
+  /* ==================== APP SHELL & STICKY HEADER ==================== */
+  #app {
+    width: 100%; max-width: 1040px; margin: 0 auto; min-height: 100vh;
+    display: flex; flex-direction: column; padding-bottom: 124px; overflow-x: hidden;
+  }
   .app-header {
-    position: sticky; top: 0; z-index: 30;
+    position: sticky; top: 0; z-index: 30; width: 100%; max-width: 100%;
     background: var(--bg); border-bottom: 1.5px solid var(--border);
-    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   @media (min-width: 768px) { .app-header { padding: 14px 32px; } }
-  .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
   .avatar-btn {
     width: 40px; height: 40px; border-radius: 9999px; border: 2px solid var(--acc); background: var(--soft);
     display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
@@ -105,63 +110,90 @@
   [data-theme="midnight"] .avatar-btn { color: var(--acc); }
   .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-  .brand-row { display: flex; align-items: center; gap: 7px; }
-  .brand-emblem {
-    width: 26px; height: 26px; border-radius: 8px;
-    background: linear-gradient(180deg, #29ABE2 0%, #1B75BC 100%);
-    border: 1.5px solid rgba(242, 210, 139, 0.9);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
+  .brand-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-  .brand-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
-  .theme-dots { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-  .t-dot { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-  .t-dot.active { transform: scale(1.22); outline: 2px solid var(--acc); }
+  .brand-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-dots { display: flex; align-items: center; gap: 6px; margin-top: 5px; min-width: 0; }
+  .t-dot {
+    width: 14px; height: 14px; border-radius: 9999px;
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    flex-shrink: 0;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .t-dot.active {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2px var(--acc);
+  }
 
-  .hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .lang-pill { display: inline-flex; align-items: center; background: var(--soft); border: 1.5px solid var(--border); border-radius: 9999px; padding: 2px; }
-  .lang-btn { padding: 4px 9px; border-radius: 9999px; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .lang-btn { padding: 4px 8px; border-radius: 9999px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
   .lang-btn.active { background: var(--acc); color: var(--acc-txt); }
-  .cycle-pill { background: linear-gradient(135deg, var(--acc-dark), var(--acc)); color: #FFFFFF; padding: 6px 12px; border-radius: 9999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .cycle-pill { background: linear-gradient(135deg, var(--acc-dark), var(--acc)); color: #FFFFFF; padding: 6px 10px; border-radius: 9999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   .hdr-name-pill { display: none; align-items: center; gap: 6px; background: var(--soft); border: 1.5px solid var(--border); padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 700; color: var(--acc-dark); }
   [data-theme="midnight"] .hdr-name-pill { color: var(--acc); }
   @media (min-width: 768px) { .hdr-name-pill { display: inline-flex; } }
 
-  /* ==================== CONTENT, CARDS & GRIDS ==================== */
-  .main-wrap { padding: 18px 16px; display: flex; flex-direction: column; gap: 18px; }
+  /* ==================== CONTENT, CARDS & GRIDS (MOBILE SAFE) ==================== */
+  .main-wrap {
+    width: 100%; max-width: 100%; padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 16px; overflow-x: hidden;
+  }
   @media (min-width: 768px) { .main-wrap { padding: 24px 32px; gap: 22px; } }
-  .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow-sm); }
+  .tab-sec { width: 100%; max-width: 100%; min-width: 0; }
+
+  .card {
+    width: 100%; max-width: 100%; min-width: 0;
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 24px; padding: 16px; box-shadow: var(--shadow-sm);
+    overflow-wrap: break-word; word-wrap: break-word;
+  }
   @media (min-width: 768px) { .card { padding: 22px; } }
-  .soft-box { background: var(--soft); border: 1.5px solid var(--border); border-radius: 18px; padding: 12px 14px; }
+
+  .soft-box {
+    width: 100%; max-width: 100%; min-width: 0;
+    background: var(--soft); border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 12px;
+    overflow-wrap: break-word; word-wrap: break-word;
+  }
+
   .hero-banner {
+    width: 100%; max-width: 100%; min-width: 0;
     background: linear-gradient(135deg, var(--acc-dark) 0%, var(--acc) 100%);
-    color: #FFFFFF; border-radius: 26px; padding: 20px; box-shadow: var(--shadow-md);
-    display: flex; flex-direction: column; gap: 14px;
+    color: #FFFFFF; border-radius: 26px; padding: 18px; box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; gap: 12px;
   }
   @media (min-width: 768px) {
     .hero-banner { padding: 26px 28px; flex-direction: row; align-items: center; justify-content: space-between; }
   }
 
-  .grid-home, .grid-jurnal, .grid-hajat, .grid-tasbih, .grid-settings { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+  .grid-home, .grid-jurnal, .grid-hajat, .grid-tasbih, .grid-settings {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start;
+    width: 100%; max-width: 100%;
+  }
+  .grid-home > *, .grid-jurnal > *, .grid-hajat > *, .grid-tasbih > *, .grid-settings > * {
+    min-width: 0; max-width: 100%;
+  }
   @media (min-width: 768px) {
-    .grid-home { grid-template-columns: 5fr 7fr; gap: 20px; }
-    .grid-jurnal { grid-template-columns: 5fr 7fr; gap: 20px; }
-    .grid-jurnal.guide-collapsed { grid-template-columns: 1fr; }
-    .grid-hajat { grid-template-columns: 5fr 7fr; gap: 22px; }
-    .grid-tasbih { grid-template-columns: 1fr 1fr; gap: 22px; }
-    .grid-settings { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-home { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+    .grid-jurnal { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+    .grid-jurnal.guide-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .grid-hajat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; }
+    .grid-tasbih { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+    .grid-settings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
     .span-full { grid-column: 1 / -1; }
   }
 
   /* ==================== BUTTONS & BADGES ==================== */
   .btn-primary {
     background: linear-gradient(135deg, var(--acc-dark), var(--acc)); color: #FFFFFF;
-    font-weight: 800; font-size: 12px; padding: 10px 16px; border-radius: 14px;
+    font-weight: 800; font-size: 12px; padding: 10px 14px; border-radius: 14px;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm);
   }
   .btn-soft {
     background: var(--soft); border: 1.5px solid var(--border); color: var(--acc-dark);
-    font-weight: 700; font-size: 12px; padding: 8px 13px; border-radius: 13px;
+    font-weight: 700; font-size: 12px; padding: 8px 12px; border-radius: 13px;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
   [data-theme="midnight"] .btn-soft { color: var(--acc); }
@@ -170,7 +202,7 @@
   .dz-tbtn {
     background-color: var(--card); border: 1.5px solid var(--border); color: var(--acc-dark);
     font-weight: 800; font-size: 12px; padding: 7px 0; border-radius: 13px;
-    display: inline-flex; align-items: center; justify-content: center;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 0;
   }
   [data-theme="midnight"] .dz-tbtn { color: var(--acc); }
   .dz-tbtn.active {
@@ -180,7 +212,7 @@
 
   .btn-udzur {
     background: var(--card); border: 1.5px solid var(--border); color: var(--muted);
-    font-weight: 800; font-size: 11px; padding: 6px 11px; border-radius: 12px;
+    font-weight: 800; font-size: 11px; padding: 6px 10px; border-radius: 12px;
     display: inline-flex; align-items: center; gap: 5px;
   }
   .btn-udzur.active { background: var(--udzur-bg); border-color: var(--udzur-bdr); color: var(--udzur-txt); }
@@ -195,39 +227,84 @@
   }
   .btn-danger {
     background: var(--danger-bg); border: 1.5px solid var(--danger-bdr); color: var(--danger-txt);
-    font-weight: 800; font-size: 12px; padding: 8px 13px; border-radius: 13px;
+    font-weight: 800; font-size: 12px; padding: 8px 12px; border-radius: 13px;
   }
   .pill-badge {
     display: inline-flex; align-items: center; gap: 5px; background: var(--soft); border: 1.5px solid var(--border);
-    color: var(--acc-dark); font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 9999px;
+    color: var(--acc-dark); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; max-width: 100%;
   }
   [data-theme="midnight"] .pill-badge { color: var(--acc); }
 
-  /* ==================== SUBTABS, MOOD & CHECKLIST ==================== */
-  .subtab-bar { display: flex; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 4px; gap: 4px; }
-  .subtab-btn { flex: 1; padding: 8px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; }
+  /* ==================== SUBTABS, WRAPPING MOOD CHIPS & PROMPTS ==================== */
+  .subtab-bar {
+    width: 100%; max-width: 100%; display: flex; background: var(--card);
+    border: 1.5px solid var(--border); border-radius: 16px; padding: 4px; gap: 4px;
+  }
+  .subtab-btn {
+    flex: 1; min-width: 0; padding: 8px 6px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .subtab-btn.active { background: var(--acc); color: var(--acc-txt); font-weight: 800; }
 
-  .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .mood-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
   .mood-btn {
-    background: var(--soft); border: 1.5px solid var(--border); border-radius: 15px; padding: 8px 4px;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700;
+    background: var(--soft); border: 1.5px solid var(--border); border-radius: 15px; padding: 8px 3px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; min-width: 0;
   }
   .mood-btn.active { background: var(--acc); color: var(--acc-txt); border-color: var(--acc); }
-  .mood-chips-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-  .mood-chips-row::-webkit-scrollbar { display: none; }
+
+  .mood-chips-wrap {
+    display: flex; flex-wrap: wrap; gap: 6px; width: 100%; max-width: 100%;
+  }
   .mood-chip {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 9999px; padding: 5px 11px;
-    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 9999px; padding: 5px 10px;
+    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+    max-width: 100%;
   }
   .mood-chip.active { background: var(--acc); color: var(--acc-txt); border-color: var(--acc); }
 
+  .prompt-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%;
+  }
+  @media (min-width: 480px) {
+    .prompt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* ==================== DOA CALLIGRAPHY & TEXT WRAPPING (MOBILE SAFE) ==================== */
+  .doa-card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; min-width: 0;
+  }
+  .doa-card-meta { flex: 1; min-width: 0; }
+  .doa-card-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .doa-arab-box {
+    width: 100%; max-width: 100%; direction: rtl; text-align: right;
+    font-size: 20px; line-height: 2.05;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 10px 12px;
+    white-space: normal; word-break: break-word; overflow-wrap: break-word;
+  }
+  .doa-latin-txt {
+    font-size: 12px; font-weight: 700; font-style: italic; color: var(--acc-dark);
+    white-space: normal; word-break: break-word; overflow-wrap: break-word;
+  }
+  [data-theme="midnight"] .doa-latin-txt { color: var(--acc); }
+  .doa-arti-txt {
+    font-size: 11.5px; color: var(--muted); line-height: 1.55;
+    white-space: normal; word-break: break-word; overflow-wrap: break-word;
+  }
+  .doa-footer-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); width: 100%;
+  }
+
+  /* ==================== PROGRESS & CHECKLIST ==================== */
   .progress-track { width: 100%; height: 9px; background: var(--border); border-radius: 9999px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--acc-dark), var(--acc)); border-radius: 9999px; }
 
   .chk-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 12px; border-radius: 15px; border: 1.5px solid var(--border); background: var(--bg);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 15px; border: 1.5px solid var(--border); background: var(--bg);
+    width: 100%; min-width: 0;
   }
   .chk-item.done { background: var(--soft); }
   .chk-item.udzur-excused { background: var(--bg); border-style: dashed; opacity: 0.85; }
@@ -245,9 +322,9 @@
   .chk-item.udzur-excused .chk-box { background: var(--udzur-bg); border-color: var(--udzur-bdr); color: var(--udzur-txt); font-size: 11px; }
 
   /* ==================== VISION BOARD & TASBIH ==================== */
-  .vb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (min-width: 1024px) { .vb-grid { grid-template-columns: repeat(3, 1fr); } }
-  .vb-card { background: var(--soft); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .vb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  @media (min-width: 1024px) { .vb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .vb-card { background: var(--soft); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
   .vb-card.done { box-shadow: 0 0 0 2px #10B981; }
   .vb-art { height: 104px; position: relative; overflow: hidden; }
   .vb-art img { width: 100%; height: 100%; object-fit: cover; }
@@ -281,13 +358,13 @@
 
   /* ==================== FLOATING CAPSULE DOCK & MODALS ==================== */
   .floating-dock {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 470px;
-    background: var(--dock-bg); border: 1.5px solid var(--border); border-radius: 9999px; padding: 7px 10px;
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 470px;
+    background: var(--dock-bg); border: 1.5px solid var(--border); border-radius: 9999px; padding: 7px 8px;
     box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.24); z-index: 40;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
   }
   @media (min-width: 768px) { .floating-dock { bottom: 22px; max-width: 520px; } }
-  .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0; color: var(--muted); font-size: 10px; font-weight: 700; min-width: 0; }
   .nav-orb { width: 34px; height: 34px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
   .nav-btn.is-active .nav-orb {
     background: linear-gradient(135deg, var(--acc-dark), var(--acc)); color: #FFFFFF;
@@ -296,9 +373,9 @@
   .nav-btn.is-active .nav-lbl { margin-top: -9px; color: var(--acc-dark); font-weight: 800; }
   [data-theme="midnight"] .nav-btn.is-active .nav-lbl { color: var(--acc); }
 
-  .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.72); display: flex; align-items: center; justify-content: center; padding: 14px; }
   .modal-box {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 26px; padding: 20px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 26px; padding: 18px;
     width: 100%; max-width: 420px; max-height: 86vh; overflow-y: auto; box-shadow: var(--shadow-md);
     display: flex; flex-direction: column; gap: 14px;
   }
@@ -309,7 +386,7 @@
   .toast-msg {
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 60;
     background: #0F172A; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 9px 18px;
-    border-radius: 9999px; opacity: 0; pointer-events: none; white-space: nowrap;
+    border-radius: 9999px; opacity: 0; pointer-events: none; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .toast-msg.show { opacity: 1; }
 
@@ -332,15 +409,6 @@
       <button type="button" data-act="open-profile" id="hdr-avatar" class="avatar-btn" title="Profil & Avatar">A</button>
       <div style="min-width:0">
         <div class="brand-row">
-          <span class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="16" height="16" fill="none">
-              <path d="M9.5 20V14.5C9.5 10.2 13.3 6.8 18 4.8C22.7 6.8 26.5 10.2 26.5 14.5V20" stroke="#F6DC9B" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M12.2 19.5V15C12.2 11.8 14.8 9.2 18 7.6C21.2 9.2 23.8 11.8 23.8 15V19.5" stroke="#F6DC9B" stroke-width="1.1"/>
-              <path d="M13 21.5C13 17.8 15.2 15.2 18 14.2C20.8 15.2 23 17.8 23 21.5" stroke="#F6DC9B" stroke-width="1.4"/>
-              <path d="M6.2 23L18 25.5L29.8 23L27.8 28.2L18 30.2L8.2 28.2L6.2 23Z" stroke="#F6DC9B" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M18 25.5V30.2" stroke="#F6DC9B" stroke-width="1.3"/>
-            </svg>
-          </span>
           <h1 class="brand-title">Arsy Journal</h1>
           <span id="hdr-sub" class="brand-sub show-on-desktop" style="border-left:1.5px solid var(--border);padding-left:8px;">Journal Jalur Langit</span>
         </div>
@@ -349,7 +417,7 @@
           <button type="button" data-act="theme" data-val="rose" class="t-dot" style="background:#E11D74" title="Dusty Pink"></button>
           <button type="button" data-act="theme" data-val="emerald" class="t-dot" style="background:#059669" title="Emerald"></button>
           <button type="button" data-act="theme" data-val="midnight" class="t-dot" style="background:#0F172A" title="Midnight Dark"></button>
-          <span id="hdr-sub-mob" class="brand-sub hide-on-desktop" style="margin-left:4px;">Journal Jalur Langit</span>
+          <span id="hdr-sub-mob" class="brand-sub hide-on-desktop" style="margin-left:3px;">Journal Jalur Langit</span>
         </div>
       </div>
     </div>
@@ -393,7 +461,7 @@
         <!-- Kolom Kiri Beranda -->
         <div style="display:flex;flex-direction:column;gap:16px;">
           <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span id="lbl-home-af" class="pill-badge">✨ Afirmasi Hari Ini</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <button type="button" data-act="home-af-fav" id="btn-home-fav" class="btn-soft" style="padding:5px 9px;">🤍</button>
@@ -405,7 +473,7 @@
           </div>
 
           <div id="home-mood-card" class="card" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
               <span id="lbl-home-mood" style="font-size:14px;font-weight:800;">🌤️ Mood Hari Ini</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <span id="home-mood-badge" class="pill-badge">😄 Bahagia &amp; Ceria</span>
@@ -421,7 +489,7 @@
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <h3 id="lbl-chk-title" style="font-size:16px;font-weight:800;">🕌 Shalat &amp; Amalan</h3>
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <button type="button" data-act="toggle-udzur" id="btn-udzur-toggle" class="btn-udzur" title="Aktifkan saat berhalangan / haid">🌸 Mode Haid / Udzur</button>
               <button type="button" data-act="open-history" id="btn-chk-history" class="btn-soft" style="padding:6px 11px;font-size:11px;">📅 Riwayat</button>
             </div>
@@ -469,12 +537,12 @@
     <!-- ==================== TAB 2: JURNAL & AFIRMASI ==================== -->
     <section id="panel-jurnal" class="tab-sec hidden" style="display:flex;flex-direction:column;gap:18px;">
       <div class="hero-banner">
-        <div>
+        <div style="min-width:0;">
           <span id="lbl-j-kicker" style="font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">Scripting &amp; Husnudzon Billah</span>
           <h2 id="lbl-j-hero-title" style="font-size:19px;font-weight:800;margin-top:2px;">Arsy Journal — Jalur Langit</h2>
           <p id="lbl-j-hero-desc" style="font-size:12px;opacity:0.92;margin-top:4px;max-width:520px;">Rangkai kalimat penuh rasa syukur seolah telah Allah kabulkan, libatkan pancaindra, lalu pasrahkan dengan tawakal.</p>
         </div>
-        <div class="subtab-bar" style="min-width:270px;">
+        <div class="subtab-bar" style="max-width:340px;">
           <button type="button" data-act="j-sub" data-val="tulis" id="tab-j-write" class="subtab-btn active">✍️ Tulis Jurnal</button>
           <button type="button" data-act="j-sub" data-val="arsip" class="subtab-btn"><span id="tab-j-arch-lbl">📚 Arsip</span> (<span id="j-count">0</span>)</button>
           <button type="button" data-act="j-sub" data-val="afirmasi" id="tab-j-af" class="subtab-btn">✨ Afirmasi</button>
@@ -483,7 +551,7 @@
 
       <div id="sub-j-tulis" class="grid-jurnal">
         <div id="j-guide-col" class="card" style="padding:0;overflow:hidden;">
-          <button type="button" data-act="toggle-4r" id="btn-toggle-4r" aria-expanded="false" style="width:100%;padding:15px 18px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;">
+          <button type="button" data-act="toggle-4r" id="btn-toggle-4r" aria-expanded="false" style="width:100%;padding:15px 16px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;">
             <div style="min-width:0;flex:1;">
               <span id="lbl-4r-kicker" style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);display:block;">📖 Panduan Jalur Langit</span>
               <span id="lbl-4r-title" style="font-size:13px;font-weight:800;display:block;margin-top:2px;">Panduan Menulis Manifestasi &amp; Doa</span>
@@ -492,7 +560,7 @@
             <span id="g4r-arrow" style="width:30px;height:30px;border-radius:9999px;background:var(--card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--acc-dark);flex-shrink:0;">▼</span>
           </button>
 
-          <div id="g4r-body" class="hidden" style="padding:18px;border-top:1.5px solid var(--border);display:flex;flex-direction:column;gap:14px;">
+          <div id="g4r-body" class="hidden" style="padding:16px;border-top:1.5px solid var(--border);display:flex;flex-direction:column;gap:14px;">
             <div id="guide-4r-content" style="display:flex;flex-direction:column;gap:14px;"></div>
             <button type="button" data-act="j-prompt" data-key="manifest4r" id="btn-insert-4r-guide" class="btn-primary" style="width:100%;padding:12px;">✨ Masukkan Template 4R ke Jurnal</button>
           </div>
@@ -500,36 +568,36 @@
 
         <form id="form-jurnal" class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span id="lbl-j-mood-now" style="font-size:12px;font-weight:800;color:var(--acc-dark);">🌤️ Mood Saat Ini:</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <span id="j-mood-badge" class="pill-badge" style="background:var(--card);">😄 Bahagia</span>
                 <button type="button" data-act="open-mood-mgr" id="btn-j-mood-mgr" class="btn-soft" style="background:var(--card);padding:3px 9px;font-size:11px;">+ Kelola</button>
               </div>
             </div>
-            <div id="j-mood-chips" class="mood-chips-row"></div>
+            <div id="j-mood-chips" class="mood-chips-wrap"></div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <span id="lbl-j-date" style="font-size:13px;font-weight:800;">📅 Tanggal Jurnal</span>
             <input type="date" id="j-date" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700;">
           </div>
 
           <div style="display:flex;flex-direction:column;gap:7px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span id="lbl-j-prompts" style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Pemantik Tulisan:</span>
               <button type="button" data-act="j-prompt" data-key="manifest4r" id="btn-j-tpl-4r" class="btn-primary" style="padding:5px 11px;font-size:11px;">✨ Template 4R</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-              <button type="button" data-act="j-prompt" data-key="bebas" id="btn-pr-free" class="btn-soft" style="padding:7px 4px;font-size:11px;">📝 Bebas</button>
-              <button type="button" data-act="j-prompt" data-key="curhat" id="btn-pr-dua" class="btn-soft" style="padding:7px 4px;font-size:11px;">🤲 Curhat</button>
-              <button type="button" data-act="j-prompt" data-key="evaluasi" id="btn-pr-eval" class="btn-soft" style="padding:7px 4px;font-size:11px;">🌙 Evaluasi</button>
-              <button type="button" data-act="j-prompt" data-key="rencana" id="btn-pr-plan" class="btn-soft" style="padding:7px 4px;font-size:11px;">🌅 Rencana</button>
+            <div class="prompt-grid">
+              <button type="button" data-act="j-prompt" data-key="bebas" id="btn-pr-free" class="btn-soft" style="padding:8px 6px;font-size:11px;">📝 Bebas</button>
+              <button type="button" data-act="j-prompt" data-key="curhat" id="btn-pr-dua" class="btn-soft" style="padding:8px 6px;font-size:11px;">🤲 Curhat</button>
+              <button type="button" data-act="j-prompt" data-key="evaluasi" id="btn-pr-eval" class="btn-soft" style="padding:8px 6px;font-size:11px;">🌙 Evaluasi</button>
+              <button type="button" data-act="j-prompt" data-key="rencana" id="btn-pr-plan" class="btn-soft" style="padding:8px 6px;font-size:11px;">🌅 Rencana</button>
             </div>
           </div>
 
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">
               <label for="j-body" id="lbl-j-body">Catatan Manifestasi &amp; Jurnal *</label>
               <span id="j-counter">0 kata • 0 karakter</span>
             </div>
@@ -550,31 +618,32 @@
       </div>
 
       <div id="sub-j-arsip" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <input type="text" id="j-search" placeholder="🔍 Cari tulisan jurnal..." style="max-width:300px;">
-          <div id="j-filter-row" class="mood-chips-row"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <input type="text" id="j-search" placeholder="🔍 Cari tulisan jurnal..." style="max-width:340px;">
+          <div id="j-filter-row" class="mood-chips-wrap"></div>
         </div>
-        <div id="j-archive" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;"></div>
+        <div id="j-archive" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;"></div>
       </div>
 
+      <!-- SUB C: AFIRMASI (Dengan tombol Mode Fokus berbaris rapi ke bawah) -->
       <div id="sub-j-afirmasi" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-          <div>
-            <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);">🌸 Affirmations</span>
-            <h3 id="lbl-af-col-title" style="font-size:15px;font-weight:800;">Koleksi Afirmasi Langit</h3>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            <div class="subtab-bar">
-              <button type="button" data-act="af-filter" data-val="semua" id="btn-af-all" class="subtab-btn active">Semua</button>
-              <button type="button" data-act="af-filter" data-val="pagi" id="btn-af-morn" class="subtab-btn">🌅 Pagi</button>
-              <button type="button" data-act="af-filter" data-val="malam" id="btn-af-eve" class="subtab-btn">🌙 Malam</button>
-              <button type="button" data-act="af-filter" data-val="favorit" id="btn-af-fav" class="subtab-btn">❤️ Fav</button>
-              <button type="button" data-act="open-af-modal" data-mode="add" id="btn-af-new" class="subtab-btn" style="color:var(--acc-dark);">+ Baru</button>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);">🌸 Affirmations</span>
+              <h3 id="lbl-af-col-title" style="font-size:15px;font-weight:800;">Koleksi Afirmasi Langit</h3>
             </div>
-            <button type="button" data-act="open-focus-af" id="btn-af-focus" class="btn-primary">✨ Fokus</button>
+            <button type="button" data-act="open-focus-af" id="btn-af-focus" class="btn-primary">✨ Mode Fokus</button>
+          </div>
+          <div class="subtab-bar" style="width:100%;">
+            <button type="button" data-act="af-filter" data-val="semua" id="btn-af-all" class="subtab-btn active">Semua</button>
+            <button type="button" data-act="af-filter" data-val="pagi" id="btn-af-morn" class="subtab-btn">🌅 Pagi</button>
+            <button type="button" data-act="af-filter" data-val="malam" id="btn-af-eve" class="subtab-btn">🌙 Malam</button>
+            <button type="button" data-act="af-filter" data-val="favorit" id="btn-af-fav" class="subtab-btn">❤️ Fav</button>
+            <button type="button" data-act="open-af-modal" data-mode="add" id="btn-af-new" class="subtab-btn" style="color:var(--acc-dark);">+ Baru</button>
           </div>
         </div>
-        <div id="af-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;"></div>
+        <div id="af-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;"></div>
       </div>
     </section>
 
@@ -601,19 +670,19 @@
 
       <div id="hz-main-workspace" class="grid-hajat">
         <div id="sub-hajat" class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="soft-box" style="display:flex;align-items:center;justify-content:space-between;">
-            <div style="display:flex;align-items:center;gap:8px;">
+          <div class="soft-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <span style="font-size:17px;">🏆</span>
-              <h3 id="lbl-hz-box-title" style="font-size:13px;font-weight:800;letter-spacing:0.12em;color:var(--acc-dark);">GOALS &amp; HAJAT</h3>
+              <h3 id="lbl-hz-box-title" style="font-size:13px;font-weight:800;letter-spacing:0.1em;color:var(--acc-dark);">GOALS &amp; HAJAT</h3>
             </div>
-            <span id="hz-badge" class="pill-badge" style="background:var(--card);">0/0 Terkabul</span>
+            <span id="hz-badge" class="pill-badge" style="background:var(--card);flex-shrink:0;">0/0 Terkabul</span>
           </div>
 
           <div class="progress-track">
             <div id="hz-bar" class="progress-fill" style="width:0%;"></div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);">
             <span id="lbl-hz-drag">Geser <strong style="color:var(--acc-dark);">⋮⋮</strong> untuk ubah urutan</span>
             <button type="button" data-act="hz-sort-done" id="btn-hz-sort" class="btn-soft" style="padding:4px 10px;font-size:11px;">↓ Terkabul ke Bawah</button>
           </div>
@@ -634,7 +703,7 @@
               <span id="lbl-vb-kicker" style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);display:block;">🖼️ Papan Visualisasi R3</span>
               <h3 id="lbl-vb-title" style="font-size:15px;font-weight:800;">Vision Board Jalur Langit</h3>
             </div>
-            <div style="display:flex;gap:6px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" data-act="open-vb-modal" data-mode="add" id="btn-vb-add" class="btn-soft">+ Tambah Impian</button>
               <button type="button" data-act="open-vb-focus" id="btn-vb-focus" class="btn-primary">✨ Fokus Visualisasi</button>
             </div>
@@ -644,7 +713,7 @@
             🌿 <strong>Kunci R3 (Rincian Pancaindra):</strong> Tatap gambar impianmu dengan rasa syukur seolah sudah terwujud, lalu serahkan waktunya kepada Allah SWT.
           </p>
 
-          <div id="vb-filter-row" class="mood-chips-row"></div>
+          <div id="vb-filter-row" class="mood-chips-wrap"></div>
           <div id="vb-grid" class="vb-grid"></div>
         </div>
       </div>
@@ -685,8 +754,9 @@
       </div>
 
       <div class="grid-tasbih">
+        <!-- Kolom Kiri: Tasbih & Dzikir -->
         <div id="sub-dz-tasbih" class="card" style="display:flex;flex-direction:column;gap:14px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
               <span id="lbl-dz-col-kicker" style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);display:block;">📿 Hitungan Dzikir</span>
               <h3 id="lbl-dz-select" style="font-size:15px;font-weight:800;">Tasbih &amp; Dzikir</h3>
@@ -694,10 +764,10 @@
             <button type="button" data-act="open-dz-modal" data-mode="add" id="btn-dz-add" class="btn-primary">+ Dzikir Baru</button>
           </div>
 
-          <div style="display:flex;gap:6px;">
-            <select id="dz-select" style="flex:1;font-weight:700;"></select>
-            <button type="button" id="dz-edit-btn" data-act="open-dz-modal" data-mode="edit" class="btn-soft" style="padding:8px 11px;">✎</button>
-            <button type="button" id="dz-del-btn" data-act="dz-delete" class="btn-danger" style="padding:8px 11px;">✕</button>
+          <div style="display:flex;gap:6px;width:100%;">
+            <select id="dz-select" style="flex:1;min-width:0;font-weight:700;"></select>
+            <button type="button" id="dz-edit-btn" data-act="open-dz-modal" data-mode="edit" class="btn-soft" style="padding:8px 11px;flex-shrink:0;">✎</button>
+            <button type="button" id="dz-del-btn" data-act="dz-delete" class="btn-danger" style="padding:8px 11px;flex-shrink:0;">✕</button>
           </div>
 
           <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;">
@@ -705,7 +775,7 @@
               <span id="lbl-dz-target">Target Hitungan:</span>
               <span id="dz-target-lbl" style="color:var(--acc-dark);">100x</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;">
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%;">
               <button type="button" data-act="dz-target" data-val="7" class="dz-tbtn">7</button>
               <button type="button" data-act="dz-target" data-val="33" class="dz-tbtn">33</button>
               <button type="button" data-act="dz-target" data-val="100" class="dz-tbtn">100</button>
@@ -715,19 +785,19 @@
             </div>
             <div id="dz-custom-tbox" class="hidden" style="display:flex;gap:6px;padding-top:4px;">
               <input type="number" id="dz-custom-tval" min="0" placeholder="Target kustom (0 = bebas)">
-              <button type="button" data-act="dz-apply-custom-t" id="btn-dz-set" class="btn-primary">Set</button>
+              <button type="button" data-act="dz-apply-custom-t" id="btn-dz-set" class="btn-primary" style="flex-shrink:0;">Set</button>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;">
             <button type="button" data-act="dz-notif" data-val="diam" id="btn-dz-mute" class="dz-nbtn btn-soft">🔇 Diam</button>
             <button type="button" data-act="dz-notif" data-val="bunyi" id="btn-dz-sound" class="dz-nbtn btn-soft active">🔔 Bunyi</button>
           </div>
 
           <div class="soft-box" style="text-align:center;display:flex;flex-direction:column;gap:4px;">
-            <p id="dz-arab" class="font-arab" style="font-size:24px;"></p>
-            <p id="dz-latin" style="font-size:13px;font-weight:800;color:var(--acc-dark);"></p>
-            <p id="dz-arti" style="font-size:11.5px;color:var(--muted);"></p>
+            <p id="dz-arab" class="font-arab" style="font-size:23px;word-break:break-word;overflow-wrap:break-word;"></p>
+            <p id="dz-latin" style="font-size:13px;font-weight:800;color:var(--acc-dark);word-break:break-word;"></p>
+            <p id="dz-arti" style="font-size:11.5px;color:var(--muted);word-break:break-word;"></p>
           </div>
 
           <div id="dz-done-banner" class="hidden hero-banner" style="padding:14px;text-align:center;border-radius:18px;">
@@ -770,7 +840,7 @@
           </div>
 
           <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;">
               <div style="background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:8px;">
                 <p id="lbl-dz-today" style="font-size:10px;font-weight:700;color:var(--muted);">📿 Hari Ini</p>
                 <p id="dz-total-today" style="font-size:15px;font-weight:800;color:var(--acc-dark);margin-top:2px;">0x</p>
@@ -784,18 +854,19 @@
           </div>
         </div>
 
+        <!-- Kolom Kanan: Kumpulan Doa Manifestasi -->
         <div id="sub-dz-doa" class="card show-on-desktop" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="min-width:0;">
               <span id="lbl-doa-kicker" style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--acc-dark);display:block;">🤲 Munajat &amp; Doa Pilihan</span>
               <h3 id="lbl-doa-title" style="font-size:15px;font-weight:800;">Kumpulan Doa Manifestasi</h3>
             </div>
-            <button type="button" data-act="open-doa-modal" data-mode="add" id="btn-doa-add" class="btn-primary">+ Tambah Doa</button>
+            <button type="button" data-act="open-doa-modal" data-mode="add" id="btn-doa-add" class="btn-primary" style="flex-shrink:0;">+ Tambah Doa</button>
           </div>
 
           <input type="text" id="doa-search" placeholder="🔍 Cari doa (rezeki, ketenangan, Nabi Yunus)...">
-          <div id="doa-filter-row" class="mood-chips-row"></div>
-          <div id="doa-list" style="display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;padding-right:2px;"></div>
+          <div id="doa-filter-row" class="mood-chips-wrap"></div>
+          <div id="doa-list" style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:100%;"></div>
         </div>
       </div>
     </section>
@@ -814,7 +885,7 @@
           <h3 id="lbl-set-prof" style="font-size:14px;font-weight:800;">👤 Profil &amp; Siklus Ikhtiar</h3>
           <div style="display:flex;align-items:center;gap:14px;">
             <div id="set-avatar" class="avatar-btn" style="width:62px;height:62px;font-size:22px;">A</div>
-            <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;">
               <p id="set-profile-name" style="font-size:14px;font-weight:800;">Alifia</p>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 <button type="button" data-act="open-profile" id="btn-set-photo" class="btn-primary" style="padding:6px 11px;font-size:11px;">📷 Ganti Foto / Avatar</button>
@@ -829,7 +900,7 @@
           </div>
 
           <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span id="lbl-set-cycle" style="font-size:12px;font-weight:800;">🔥 Siklus Ikhtiar 30 Hari</span>
               <span id="set-cycle-badge" class="pill-badge" style="background:var(--card);">Sisa 30 Hari</span>
             </div>
@@ -843,12 +914,12 @@
 
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <h3 id="lbl-set-lang" style="font-size:14px;font-weight:800;">🌐 Bahasa / Language</h3>
               <span id="set-lang-badge" class="pill-badge">Bahasa Indonesia</span>
             </div>
             <p id="lbl-set-lang-desc" style="font-size:11.5px;color:var(--muted);">Pilih bahasa tampilan aplikasi (Indonesia atau English untuk pengguna Malaysia &amp; internasional).</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
               <button type="button" data-act="lang" data-val="id" class="set-lbtn btn-soft active" style="padding:11px;">🇮🇩 Bahasa Indonesia</button>
               <button type="button" data-act="lang" data-val="en" class="set-lbtn btn-soft" style="padding:11px;">🇲🇾 / 🇬🇧 English</button>
             </div>
@@ -856,18 +927,18 @@
 
           <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
             <h3 id="lbl-set-theme" style="font-size:14px;font-weight:800;">🎨 Tema Warna</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button type="button" data-act="theme" data-val="sky" class="set-tbtn btn-soft active" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#29ABE2;"></span>Sky Blue</button>
-              <button type="button" data-act="theme" data-val="rose" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#E11D74;"></span>Dusty Pink</button>
-              <button type="button" data-act="theme" data-val="emerald" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#059669;"></span>Emerald</button>
-              <button type="button" data-act="theme" data-val="midnight" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#0F172A;border:1px solid #64748B;"></span>Midnight Dark</button>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+              <button type="button" data-act="theme" data-val="sky" class="set-tbtn btn-soft active" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#29ABE2;flex-shrink:0;"></span>Sky Blue</button>
+              <button type="button" data-act="theme" data-val="rose" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#E11D74;flex-shrink:0;"></span>Dusty Pink</button>
+              <button type="button" data-act="theme" data-val="emerald" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#059669;flex-shrink:0;"></span>Emerald</button>
+              <button type="button" data-act="theme" data-val="midnight" class="set-tbtn btn-soft" style="padding:11px;justify-content:flex-start;"><span style="width:14px;height:14px;border-radius:9999px;background:#0F172A;border:1px solid #64748B;flex-shrink:0;"></span>Midnight Dark</button>
             </div>
           </div>
         </div>
 
         <!-- Panduan Pasang Aplikasi di HP (Collapsible Segitiga, Tertutup di Awal) -->
         <div class="card span-full" style="padding:0;overflow:hidden;">
-          <button type="button" data-act="toggle-install" id="btn-toggle-install" aria-expanded="false" style="width:100%;padding:16px 20px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;">
+          <button type="button" data-act="toggle-install" id="btn-toggle-install" aria-expanded="false" style="width:100%;padding:16px 18px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;">
             <div style="min-width:0;flex:1;">
               <h3 id="lbl-set-install" style="font-size:14px;font-weight:800;">📲 Pasang Aplikasi di HP (Install App / APK)</h3>
               <p id="lbl-set-install-sub" style="font-size:11.5px;color:var(--muted);margin-top:2px;">Ketuk segitiga ▼ untuk melihat cara pasang ke layar utama HP (Android &amp; iPhone)</p>
@@ -875,7 +946,7 @@
             <span id="install-arrow" style="width:30px;height:30px;border-radius:9999px;background:var(--card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--acc-dark);flex-shrink:0;">▼</span>
           </button>
 
-          <div id="install-body" class="hidden" style="padding:18px 20px;border-top:1.5px solid var(--border);display:flex;flex-direction:column;gap:14px;">
+          <div id="install-body" class="hidden" style="padding:16px 18px;border-top:1.5px solid var(--border);display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
               <p id="lbl-set-install-desc" style="font-size:12px;color:var(--muted);">Akses langsung dari layar utama seperti aplikasi penuh tanpa browser.</p>
               <button type="button" data-act="install-pwa" id="btn-set-install" class="btn-primary" style="padding:10px 16px;">📲 Pasang Aplikasi Sekarang</button>
@@ -883,8 +954,8 @@
 
             <div id="install-status-note" class="hidden soft-box" style="font-size:12px;font-weight:700;color:var(--acc-dark);"></div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-              <div class="soft-box" style="display:flex;flex-direction:column;gap:10px;padding:16px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+              <div class="soft-box" style="display:flex;flex-direction:column;gap:10px;padding:14px;">
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="width:34px;height:34px;border-radius:11px;background:var(--card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;">🤖</span>
                   <div>
@@ -900,7 +971,7 @@
                 </ul>
               </div>
 
-              <div class="soft-box" style="display:flex;flex-direction:column;gap:10px;padding:16px;">
+              <div class="soft-box" style="display:flex;flex-direction:column;gap:10px;padding:14px;">
                 <div style="display:flex;align-items:center;gap:10px;">
                   <span style="width:34px;height:34px;border-radius:11px;background:var(--card);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;">🍎</span>
                   <div>
@@ -923,13 +994,11 @@
           </div>
         </div>
 
+        <!-- Cadangan & Reset Data (Tanpa Pulihkan Daftar Bawaan) -->
         <div class="card span-full" style="display:flex;flex-direction:column;gap:12px;">
-          <h3 id="lbl-set-backup" style="font-size:14px;font-weight:800;">💾 Daftar Bawaan, Cadangan &amp; Reset Data</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
-            <button type="button" data-act="restore-defaults" id="btn-set-restore" class="btn-soft" style="padding:11px;">↺ Pulihkan Daftar Bawaan</button>
-            <button type="button" data-act="load-demo" id="btn-set-demo" class="btn-soft" style="padding:11px;">✨ Isi Data Contoh (Demo)</button>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <h3 id="lbl-set-backup" style="font-size:14px;font-weight:800;">💾 Cadangan &amp; Reset Data</h3>
+          <button type="button" data-act="load-demo" id="btn-set-demo" class="btn-soft" style="width:100%;padding:11px;">✨ Isi Data Contoh (Demo)</button>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
             <button type="button" data-act="export-json" id="btn-set-exp" class="btn-soft" style="padding:11px;">📥 Ekspor JSON</button>
             <button type="button" data-act="import-trigger" id="btn-set-imp" class="btn-soft" style="padding:11px;">📤 Impor JSON</button>
             <button type="button" data-act="reset-all" id="btn-set-rst" class="btn-danger" style="padding:11px;">🗑️ Reset Data</button>
@@ -984,7 +1053,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;">
         <p id="lbl-m-presets" style="font-size:11px;font-weight:800;color:var(--muted);">Atau Pilih Preset Avatar:</p>
-        <div id="avatar-presets-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"></div>
+        <div id="avatar-presets-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;"></div>
       </div>
       <form id="form-modal-profile" style="display:flex;flex-direction:column;gap:8px;">
         <input type="text" id="m-name-inp" placeholder="Nama panggilan..." required>
@@ -1139,22 +1208,23 @@
     </form>
   </div>
 
-  <!-- 9. Mode Baca Fokus Afirmasi -->
+  <!-- 9. Mode Baca Fokus Afirmasi (Baris Vertikal ke Bawah) -->
   <div id="modal-focus-af" class="focus-overlay hidden">
-    <div style="max-width:480px;width:100%;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+    <div style="max-width:480px;width:100%;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span id="lbl-faf-head" style="font-size:13px;font-weight:800;">✨ Mode Baca Fokus</span>
         <button type="button" data-act="close-modal" data-modal="modal-focus-af" id="btn-faf-close" style="background:rgba(255,255,255,0.22);color:#fff;padding:6px 14px;border-radius:9999px;font-size:12px;font-weight:700;">✕ Tutup</button>
       </div>
-      <div style="text-align:center;display:flex;flex-direction:column;gap:16px;margin:auto 0;">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:14px;margin:auto 0;width:100%;">
         <span id="faf-idx" style="background:rgba(255,255,255,0.22);padding:5px 14px;border-radius:9999px;font-size:12px;font-weight:800;align-self:center;">1 / 1</span>
-        <div style="background:rgba(0,0,0,0.22);border:1.5px solid rgba(255,255,255,0.28);border-radius:26px;padding:28px 22px;min-height:180px;display:flex;align-items:center;justify-content:center;">
+        <div style="background:rgba(0,0,0,0.22);border:1.5px solid rgba(255,255,255,0.28);border-radius:26px;padding:26px 20px;min-height:160px;display:flex;align-items:center;justify-content:center;width:100%;">
           <p id="faf-txt" style="font-size:17px;font-weight:700;font-style:italic;line-height:1.6;"></p>
         </div>
-        <div style="display:flex;gap:10px;">
-          <button type="button" data-act="faf-step" data-dir="-1" id="btn-faf-prev" style="flex:1;background:rgba(255,255,255,0.22);color:#fff;padding:12px;border-radius:16px;font-size:12px;font-weight:800;">← Sebelumnya</button>
-          <button type="button" data-act="faf-fav" id="faf-fav-btn" style="padding:12px 18px;background:rgba(255,255,255,0.22);color:#fff;border-radius:16px;font-size:16px;">🤍</button>
-          <button type="button" data-act="faf-step" data-dir="1" id="btn-faf-next" style="flex:1;background:#fff;color:#0F172A;padding:12px;border-radius:16px;font-size:12px;font-weight:800;">Berikutnya →</button>
+        <!-- Tombol kontrol Mode Fokus Afirmasi tersusun berbaris ke bawah (1 kolom vertikal) -->
+        <div style="display:flex;flex-direction:column;gap:9px;width:100%;">
+          <button type="button" data-act="faf-step" data-dir="1" id="btn-faf-next" style="width:100%;background:#fff;color:#0F172A;padding:13px 16px;border-radius:16px;font-size:13px;font-weight:800;">Berikutnya →</button>
+          <button type="button" data-act="faf-step" data-dir="-1" id="btn-faf-prev" style="width:100%;background:rgba(255,255,255,0.22);color:#fff;padding:12px 16px;border-radius:16px;font-size:12.5px;font-weight:800;">← Sebelumnya</button>
+          <button type="button" data-act="faf-fav" id="faf-fav-btn" style="width:100%;padding:12px 16px;background:rgba(255,255,255,0.22);color:#fff;border-radius:16px;font-size:13px;font-weight:800;">🤍 Favoritkan Afirmasi</button>
         </div>
       </div>
       <p id="lbl-faf-foot" style="text-align:center;font-size:12px;opacity:0.92;">Tarik napas perlahan, resapi keyakinan ini dalam hati.</p>
@@ -1194,10 +1264,10 @@
         <button type="button" data-act="trigger-vb-upload" id="btn-vb-upload" class="btn-primary" style="width:100%;">📷 Unggah Foto Impian</button>
         <input type="file" id="vb-file-inp" accept="image/*" class="hidden">
         <p id="lbl-vb-presets" style="font-size:10px;font-weight:800;color:var(--muted);">Atau Pilih Kartu Visual Estetik:</p>
-        <div id="vb-presets-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"></div>
+        <div id="vb-presets-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;"></div>
       </div>
       <input type="text" id="vb-m-heading" placeholder="Judul Impian *" required>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
         <select id="vb-m-cat">
           <option value="ibadah" id="opt-vb-ibadah">🕋 Ibadah &amp; Spiritual</option>
           <option value="rezeki" id="opt-vb-rezeki">💰 Rezeki &amp; Finansial</option>
@@ -1332,8 +1402,8 @@ function startArsyJournalApp() {
   if (window.__arsyAppBooted) return;
   window.__arsyAppBooted = true;
 
-  const KEY = 'arsy_journal_v39_data';
-  const LEGACY_KEYS = ['arsy_journal_v38_data', 'arsy_journal_v37_data', 'arsy_journal_v36_data', 'arsy_journal_v35_data', 'arsy_journal_v34_data', 'arsy_journal_v33_data', 'arsy_journal_v32_data', 'arsy_journal_v31_data', 'arsy_journal_v30_data', 'arsy_journal_v29_data'];
+  const KEY = 'arsy_journal_v42_data';
+  const LEGACY_KEYS = ['arsy_journal_v41_data', 'arsy_journal_v40_data', 'arsy_journal_v39_data', 'arsy_journal_v38_data', 'arsy_journal_v37_data', 'arsy_journal_v36_data', 'arsy_journal_v35_data', 'arsy_journal_v34_data', 'arsy_journal_v33_data', 'arsy_journal_v32_data'];
 
   const I18N = {
     id: {
@@ -1374,7 +1444,7 @@ function startArsyJournalApp() {
       jSubmit: 'Simpan Jurnal Manifestasi', jSearchPh: '🔍 Cari tulisan jurnal...',
       jReadMore: 'Baca Detail →', jEmpty: 'Belum ada catatan jurnal.', all: 'Semua',
       afColTitle: 'Koleksi Afirmasi Langit', afMorn: '🌅 Pagi', afEve: '🌙 Malam',
-      afFav: '❤️ Fav', afNew: '+ Baru', afFocus: '✨ Fokus', afEmpty: 'Belum ada afirmasi di kategori ini.',
+      afFav: '❤️ Fav', afNew: '+ Baru', afFocus: '✨ Mode Fokus', afEmpty: 'Belum ada afirmasi di kategori ini.',
       hzKicker: 'Visualisasi R3, Impian & Bukti', hzHeroTitle: 'Goals, Vision Board & Keajaiban',
       hzTabGoals: '🏆 Goals', hzTabVb: '🖼️ Vision', hzTabMiracle: '✨ Keajaiban',
       hzTabComboMd: '🏆 Goals & Vision Board', hzBoxTitle: 'GOALS & HAJAT',
@@ -1426,7 +1496,7 @@ function startArsyJournalApp() {
         <li><span class="step-num">3</span><span>Gulir ke bawah lalu pilih <strong>"Tambah ke Layar Utama"</strong> (<em>Add to Home Screen</em>).</span></li>
         <li><span class="step-num">4</span><span>Ketuk <strong>"Tambah / Add"</strong> di pojok kanan atas.</span></li>`,
       setInstallFoot: '✨ <strong>Otomatis &amp; Aman:</strong> Ikon resmi <strong>Arsy Journal</strong> akan langsung muncul di layar utama HP Anda, dan seluruh catatan jurnal tersimpan aman secara offline di perangkat Anda.',
-      setBackup: '💾 Daftar Bawaan, Cadangan & Reset Data', setRestore: '↺ Pulihkan Daftar Bawaan',
+      setBackup: '💾 Cadangan & Reset Data',
       setDemo: '✨ Isi Data Contoh (Demo)', setExp: '📥 Ekspor JSON', setImp: '📤 Impor JSON', setRst: '🗑️ Reset Data',
       mProfTitle: '👤 Profil & Foto', mUploadPhoto: '📷 Unggah Foto', mPresets: 'Atau Pilih Preset Avatar:', mSaveProf: 'Simpan Profil',
       mCycTitle: '🔥 Siklus Ikhtiar 30 Hari', mCycDay: d => `Hari ke-${d} dari 30`, mCycDayDone: 'Siklus 30 Hari Tercapai',
@@ -1445,6 +1515,7 @@ function startArsyJournalApp() {
       mDoaAdd: '+ Tambah Doa Manifestasi', mDoaEdit: '✎ Edit Doa Manifestasi', mDoaNamePh: 'Judul Doa (mis. Doa Nabi Yunus AS) *',
       mDoaArabPh: 'Teks Arab (opsional)', mDoaLatinPh: 'Bacaan Latin *', mDoaArtiPh: 'Arti / Terjemahan Doa *', mDoaSave: 'Simpan Doa',
       fafHead: '✨ Mode Baca Fokus', closeBtn: '✕ Tutup', prevBtn: '← Sebelumnya', nextBtn: 'Berikutnya →',
+      fafFavAdd: '🤍 Favoritkan Afirmasi', fafFavDone: '❤️ Tersimpan di Favorit',
       fafFoot: 'Tarik napas perlahan, resapi keyakinan ini dalam hati.', fhzHead: '🤲 Mode Fokus Doa', fhzBtn: '📿 Ketuk Istighfar Munajat',
       fhzAdab: `<p style="font-weight:800;margin-bottom:4px;">5 Langkah Adab Munajat Jalur Langit:</p>
         <p>1. Menghadap kiblat dalam keadaan suci &amp; tenang.</p>
@@ -1476,7 +1547,7 @@ function startArsyJournalApp() {
       tDoaSaved: 'Doa tersimpan 🤲', tDoaDel: 'Doa dihapus', tDoaRead: 'Aamiin, doa dibaca +1 🤲',
       tDoaToTasbih: 'Doa dipindahkan ke Tasbih Digital 📿', tDoaCopied: 'Teks doa disalin 📋',
       tNameSaved: 'Nama disimpan ✨', tProfSaved: 'Profil disimpan ✨', tJSaved: 'Jurnal manifestasi tersimpan ✍️',
-      tKjSaved: 'Log keajaiban tersimpan ✨', tRestored: 'Daftar bawaan dipulihkan ✨', tDemo: 'Data demo dimuat ✨',
+      tKjSaved: 'Log keajaiban tersimpan ✨', tDemo: 'Data demo dimuat ✨',
       tBackupOk: 'Backup dipulihkan ✨', tBackupErr: 'File JSON tidak valid', tResetAll: 'Semua data di-reset', tOrder: 'Urutan goals diperbarui ✨'
     },
     en: {
@@ -1516,7 +1587,7 @@ function startArsyJournalApp() {
       jSubmit: 'Save Manifestation Journal', jSearchPh: '🔍 Search journal entries...',
       jReadMore: 'Read Details →', jEmpty: 'No journal entries yet.', all: 'All',
       afColTitle: 'Spiritual Affirmations Collection', afMorn: '🌅 Morning', afEve: '🌙 Evening',
-      afFav: '❤️ Fav', afNew: '+ New', afFocus: '✨ Focus', afEmpty: 'No affirmations in this category yet.',
+      afFav: '❤️ Fav', afNew: '+ New', afFocus: '✨ Focus Mode', afEmpty: 'No affirmations in this category yet.',
       hzKicker: 'R3 Visualization, Dreams & Proof', hzHeroTitle: 'Goals, Vision Board & Miracles',
       hzTabGoals: '🏆 Goals', hzTabVb: '🖼️ Vision', hzTabMiracle: '✨ Miracles',
       hzTabComboMd: '🏆 Goals & Vision Board', hzBoxTitle: 'GOALS & HAJAT',
@@ -1568,7 +1639,7 @@ function startArsyJournalApp() {
         <li><span class="step-num">3</span><span>Scroll down and tap <strong>"Add to Home Screen"</strong>.</span></li>
         <li><span class="step-num">4</span><span>Tap <strong>"Add"</strong> at the top-right corner.</span></li>`,
       setInstallFoot: '✨ <strong>Automatic &amp; Safe:</strong> The official <strong>Arsy Journal</strong> icon will automatically appear on your Home Screen, and all journal entries stay safely stored offline on your device.',
-      setBackup: '💾 Defaults, Backup & Reset Data', setRestore: '↺ Restore Default Lists',
+      setBackup: '💾 Backup & Reset Data',
       setDemo: '✨ Load Sample Demo Data', setExp: '📥 Export JSON', setImp: '📤 Import JSON', setRst: '🗑️ Reset Data',
       mProfTitle: '👤 Profile & Photo', mUploadPhoto: '📷 Upload Photo', mPresets: 'Or Choose an Avatar Preset:', mSaveProf: 'Save Profile',
       mCycTitle: '🔥 30-Day Spiritual Journey', mCycDay: d => `Day ${d} of 30`, mCycDayDone: '30-Day Cycle Completed',
@@ -1587,6 +1658,7 @@ function startArsyJournalApp() {
       mDoaAdd: '+ Add Manifestation Dua', mDoaEdit: '✎ Edit Manifestation Dua', mDoaNamePh: 'Dua Title (e.g. Dua of Prophet Yunus AS) *',
       mDoaArabPh: 'Arabic Script (optional)', mDoaLatinPh: 'Transliteration *', mDoaArtiPh: 'Meaning / Translation *', mDoaSave: 'Save Dua',
       fafHead: '✨ Focus Reading Mode', closeBtn: '✕ Close', prevBtn: '← Previous', nextBtn: 'Next →',
+      fafFavAdd: '🤍 Favorite Affirmation', fafFavDone: '❤️ Saved to Favorites',
       fafFoot: 'Take a deep breath and let this certainty settle in your heart.', fhzHead: '🤲 Focus Dua Mode', fhzBtn: '📿 Tap Istighfar Supplication',
       fhzAdab: `<p style="font-weight:800;margin-bottom:4px;">5 Etiquettes of Spiritual Supplication:</p>
         <p>1. Face the Qiblah in a state of purity and calmness.</p>
@@ -1618,7 +1690,7 @@ function startArsyJournalApp() {
       tDoaSaved: 'Dua saved 🤲', tDoaDel: 'Dua deleted', tDoaRead: 'Ameen, dua recited +1 🤲',
       tDoaToTasbih: 'Doa loaded into Digital Tasbih 📿', tDoaCopied: 'Dua text copied 📋',
       tNameSaved: 'Name saved ✨', tProfSaved: 'Profile saved ✨', tJSaved: 'Manifestation journal saved ✍️',
-      tKjSaved: 'Miracle log saved ✨', tRestored: 'Default lists restored ✨', tDemo: 'Demo data loaded ✨',
+      tKjSaved: 'Miracle log saved ✨', tDemo: 'Demo data loaded ✨',
       tBackupOk: 'Backup restored ✨', tBackupErr: 'Invalid JSON file', tResetAll: 'All data has been reset', tOrder: 'Goal order updated ✨'
     }
   };
@@ -1934,7 +2006,7 @@ function startArsyJournalApp() {
     state.theme = t;
     document.documentElement.setAttribute('data-theme', t);
     document.querySelectorAll('.set-tbtn').forEach(b => b.classList.toggle('active', b.dataset.val === t));
-    document.querySelectorAll('.hdr-tbtn').forEach(b => b.classList.toggle('active', b.dataset.val === t));
+    document.querySelectorAll('.t-dot').forEach(b => b.classList.toggle('active', b.dataset.val === t));
     save();
   }
 
@@ -2003,6 +2075,16 @@ function startArsyJournalApp() {
     const colDoa = document.getElementById('sub-dz-doa');
     if (colTasbih) colTasbih.classList.toggle('hidden', v === 'doa');
     if (colDoa) colDoa.classList.toggle('hidden', v !== 'doa');
+  }
+
+  function renderFocusAfirmasiSlide() {
+    const t = T();
+    if (!state.afirmasis.length) return;
+    fafIdx = (fafIdx + state.afirmasis.length) % state.afirmasis.length;
+    const a = state.afirmasis[fafIdx];
+    document.getElementById('faf-idx').textContent = `${fafIdx + 1} / ${state.afirmasis.length}`;
+    document.getElementById('faf-txt').textContent = loc(a, 'text');
+    document.getElementById('faf-fav-btn').textContent = a.fav ? t.fafFavDone : t.fafFavAdd;
   }
 
   function render4RGuideContent() {
@@ -2222,7 +2304,6 @@ function startArsyJournalApp() {
     document.getElementById('list-inst-ios').innerHTML = t.instIosSteps;
     document.getElementById('lbl-set-install-foot').innerHTML = t.setInstallFoot;
     document.getElementById('lbl-set-backup').textContent = t.setBackup;
-    document.getElementById('btn-set-restore').textContent = t.setRestore;
     document.getElementById('btn-set-demo').textContent = t.setDemo;
     document.getElementById('btn-set-exp').textContent = t.setExp;
     document.getElementById('btn-set-imp').textContent = t.setImp;
@@ -2280,6 +2361,7 @@ function startArsyJournalApp() {
     document.getElementById('btn-faf-prev').textContent = t.prevBtn;
     document.getElementById('btn-faf-next').textContent = t.nextBtn;
     document.getElementById('lbl-faf-foot').textContent = t.fafFoot;
+    renderFocusAfirmasiSlide();
     document.getElementById('lbl-fhz-head').textContent = t.fhzHead;
     document.getElementById('btn-fhz-close').textContent = t.closeBtn;
     document.getElementById('fhz-adab-box').innerHTML = t.fhzAdab;
@@ -2510,7 +2592,7 @@ function startArsyJournalApp() {
           <div style="display:flex;align-items:center;gap:6px;padding-left:32px;">
             <span style="font-size:11px;font-weight:800;color:var(--muted);">${currSym}</span>
             <input type="number" id="sedekah-inp" value="${daySed}" placeholder="${esc(t.sedekahPh)}" style="padding:5px 10px;font-size:12px;">
-            <button type="button" data-act="save-sedekah" class="btn-primary" style="padding:6px 12px;font-size:11px;">${esc(t.saveBtn)}</button>
+            <button type="button" data-act="save-sedekah" class="btn-primary" style="padding:6px 12px;font-size:11px;flex-shrink:0;">${esc(t.saveBtn)}</button>
           </div>
         </div>`;
       }
@@ -2699,25 +2781,25 @@ function startArsyJournalApp() {
     });
 
     document.getElementById('doa-list').innerHTML = list.length ? list.map(d => `
-      <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;padding:14px;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-          <div>
+      <div class="soft-box" style="display:flex;flex-direction:column;gap:8px;padding:13px;">
+        <div class="doa-card-head">
+          <div class="doa-card-meta">
             <span class="pill-badge" style="background:var(--card);font-size:10px;margin-bottom:4px;">${cats[d.cat] || '🤲'}</span>
-            <h4 style="font-size:13px;font-weight:800;">${esc(loc(d, 'name'))}</h4>
+            <h4 style="font-size:13px;font-weight:800;word-break:break-word;">${esc(loc(d, 'name'))}</h4>
           </div>
-          <div style="display:flex;gap:4px;">
+          <div class="doa-card-actions">
             <button type="button" data-act="doa-fav" data-id="${esc(d.id)}" class="btn-soft" style="background:var(--card);padding:4px 8px;">${d.fav ? '❤️' : '🤍'}</button>
             <button type="button" data-act="open-doa-modal" data-mode="edit" data-id="${esc(d.id)}" class="btn-soft" style="background:var(--card);padding:4px 8px;">✎</button>
             <button type="button" data-act="doa-del" data-id="${esc(d.id)}" class="btn-danger" style="padding:4px 8px;">✕</button>
           </div>
         </div>
-        ${d.arab ? `<p dir="rtl" class="font-arab" style="font-size:21px;text-align:right;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;">${esc(d.arab)}</p>` : ''}
-        <p style="font-size:12px;font-weight:700;font-style:italic;color:var(--acc-dark);">${esc(d.latin)}</p>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;">${esc(loc(d, 'arti'))}</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px solid var(--border);">
-          <div style="display:flex;gap:6px;">
-            <button type="button" data-act="doa-read" data-id="${esc(d.id)}" class="btn-primary" style="padding:6px 11px;font-size:11px;">${esc(t.doaReadBtn)} (${d.readCount || 0}x)</button>
-            <button type="button" data-act="doa-to-tasbih" data-id="${esc(d.id)}" class="btn-soft" style="background:var(--card);padding:6px 11px;font-size:11px;">${esc(t.doaToTasbih)}</button>
+        ${d.arab ? `<p dir="rtl" class="font-arab doa-arab-box">${esc(d.arab)}</p>` : ''}
+        <p class="doa-latin-txt">${esc(d.latin)}</p>
+        <p class="doa-arti-txt">${esc(loc(d, 'arti'))}</p>
+        <div class="doa-footer-row">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" data-act="doa-read" data-id="${esc(d.id)}" class="btn-primary" style="padding:6px 10px;font-size:11px;">${esc(t.doaReadBtn)} (${d.readCount || 0}x)</button>
+            <button type="button" data-act="doa-to-tasbih" data-id="${esc(d.id)}" class="btn-soft" style="background:var(--card);padding:6px 10px;font-size:11px;">${esc(t.doaToTasbih)}</button>
           </div>
           <button type="button" data-act="doa-copy" data-id="${esc(d.id)}" class="btn-soft" style="background:var(--card);padding:6px 10px;font-size:11px;color:var(--muted);">${esc(t.doaCopy)}</button>
         </div>
@@ -2902,23 +2984,18 @@ function startArsyJournalApp() {
     else if (act === 'af-del') { state.afirmasis = state.afirmasis.filter(x => x.id !== btn.dataset.id); save(); renderAfirmasi(); renderBeranda(); toast(t.tAfDel); }
     else if (act === 'open-focus-af') {
       if (!state.afirmasis.length) { toast(t.tAfNeed); return; }
-      fafIdx = 0; const a = state.afirmasis[fafIdx];
-      document.getElementById('faf-idx').textContent = `${fafIdx + 1} / ${state.afirmasis.length}`;
-      document.getElementById('faf-txt').textContent = loc(a, 'text');
-      document.getElementById('faf-fav-btn').textContent = a.fav ? '❤️' : '🤍';
+      fafIdx = 0;
+      renderFocusAfirmasiSlide();
       openModal('modal-focus-af');
     }
     else if (act === 'faf-step') {
       if (!state.afirmasis.length) return;
       fafIdx = (fafIdx + Number(btn.dataset.dir) + state.afirmasis.length) % state.afirmasis.length;
-      const a = state.afirmasis[fafIdx];
-      document.getElementById('faf-idx').textContent = `${fafIdx + 1} / ${state.afirmasis.length}`;
-      document.getElementById('faf-txt').textContent = loc(a, 'text');
-      document.getElementById('faf-fav-btn').textContent = a.fav ? '❤️' : '🤍';
+      renderFocusAfirmasiSlide();
     }
     else if (act === 'faf-fav') {
       const a = state.afirmasis[fafIdx];
-      if (a) { a.fav = !a.fav; save(); document.getElementById('faf-fav-btn').textContent = a.fav ? '❤️' : '🤍'; renderAfirmasi(); }
+      if (a) { a.fav = !a.fav; save(); renderFocusAfirmasiSlide(); renderAfirmasi(); renderBeranda(); }
     }
     else if (act === 'hz-sub') { syncHajatSubView(btn.dataset.val); }
     else if (act === 'hz-sort-done') { state.hajats.sort((a, b) => Number(a.done) - Number(b.done)); save(); renderHajat(); toast(t.tHzSort); }
@@ -3139,14 +3216,6 @@ function startArsyJournalApp() {
         if (noteEl) { noteEl.textContent = t.setInstallManualTip; noteEl.classList.remove('hidden'); }
         toast(t.setInstallManualTip);
       }
-    }
-    else if (act === 'restore-defaults') {
-      state.moods = DEFAULT_MOODS(); state.todayMood = 'bahagia';
-      state.amalans = DEFAULT_AMALANS(); state.afirmasis = DEFAULT_AFIRMASIS();
-      state.dzikirs = DEFAULT_DZIKIRS(); state.doas = DEFAULT_DOAS();
-      state.visionBoard = DEFAULT_VISION_BOARD();
-      state.activeDz = 'dz1'; state.homeAfIdx = 0;
-      save(); boot(); toast(t.tRestored);
     }
     else if (act === 'load-demo') {
       const th = state.theme, lg = state.lang, avT = state.avatarType, avV = state.avatarValue;
